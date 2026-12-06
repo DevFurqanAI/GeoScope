@@ -21,6 +21,7 @@ export default async function ExplorePage({
   return (
     <main>
       <Explorer
+        key={JSON.stringify(params)}
         tileUrl={map.tileUrl}
         attribution={map.attribution}
         initial={{

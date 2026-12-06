@@ -19,7 +19,7 @@ const DEFAULT_ATTRIBUTION =
 export function getEnv(): AppEnv {
   return {
     supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ?? "",
-    supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ?? "",
+    supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim() || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() || "",
     geminiApiKey: process.env.GEMINI_API_KEY?.trim() ?? "",
     geminiModel: process.env.GEMINI_MODEL?.trim() || "gemini-3.8-flash",
     openRouteServiceApiKey: process.env.OPENROUTESERVICE_API_KEY?.trim() ?? "",

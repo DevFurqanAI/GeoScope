@@ -1,3 +1,18 @@
+# Merged GeoScope — quick start
+
+This combined build uses the AI Studio brown/cream frontend and teammate's backend, migrations, auth confirmation, geocoding, map fitting, and lockfile. The break-even calculator is in Business Intelligence results. The calculator uses user-entered assumptions, not a forecast.
+
+1. Install Node.js (use Node 22 or newer) and run `npm ci`.
+2. Copy `.env.example` to `.env.local`. Enter your existing Supabase URL and publishable key (or legacy anon key), optional Gemini key, and Nominatim contact email.
+3. For a new database, execute both SQL files in `supabase/migrations/` in filename order. If already applied, do not blindly rerun migrations; check existing schema first.
+4. Configure Supabase authentication redirect URLs including `http://localhost:3000/auth/confirm` and the corresponding production URL.
+5. Run `npm run dev`. Open http://localhost:3000.
+6. Run `npm run typecheck`, `npm test`, and `npm run build` before deploying to Vercel. Set the same environment variables in Vercel.
+
+Merge checks: source syntax checked for all TypeScript files. Dependencies were not available in the offline package cache, so full type checking, production build, browser tests and live API checks were not performed. No credentials are included. The original package versions and lockfile are preserved. Existing provider coverage and quota limitations still apply.
+
+---
+
 # GeoScope
 
 GeoScope is a location and market intelligence web application. It helps a person answer a practical question: what is around this place, and what should I verify before I live, build, invest, or open a business there?

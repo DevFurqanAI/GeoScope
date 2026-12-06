@@ -51,11 +51,16 @@ function FitMap() {
   return null;
 }
 
-function FlyTo({ center, token }: { center: [number, number]; token: number }) {
+function FlyTo({ center: [lat, lng], token, radius }: { center: [number, number]; token: number; radius?: number }) {
   const map = useMap();
   useEffect(() => {
-    if (token > 0) map.flyTo(center, Math.max(map.getZoom(), 14), { duration: 0.6 });
-  }, [token, center, map]);
+    if (token <= 0 && !radius) return;
+    if (radius) {
+      map.flyToBounds(L.latLng(lat, lng).toBounds(radius * 2), { padding: [20, 20], maxZoom: 17, duration: 0.6 });
+    } else {
+      map.flyTo([lat, lng], Math.max(map.getZoom(), 14), { duration: 0.6 });
+    }
+  }, [token, lat, lng, radius, map]);
   return null;
 }
 
@@ -86,7 +91,7 @@ export default function MapCanvas({
     <MapContainer center={center} zoom={zoom} scrollWheelZoom className="map-frame" aria-label="Interactive map">
       <TileLayer attribution={attribution} url={tileUrl} />
       <FitMap />
-      <FlyTo center={marker ? [marker.lat, marker.lng] : center} token={flyToken} />
+      <FlyTo center={marker ? [marker.lat, marker.lng] : center} token={flyToken} radius={marker ? radiusMeters : undefined} />
       <ClickCatcher onSelect={onSelect} />
       {marker && radiusMeters ? (
         <Circle
